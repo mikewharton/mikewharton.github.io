@@ -67,7 +67,9 @@ const setOpen = value => {
   size();
 };
 
-banner.addEventListener('click', () => setOpen(!open));
+banner.addEventListener('click', () => {
+  if (!dragged) setOpen(!open);
+});
 $('.close').addEventListener('click', () => setOpen(false));
 $('.arrow.prev').addEventListener('click', () => step(-1));
 $('.arrow.next').addEventListener('click', () => step(1));
@@ -79,20 +81,30 @@ addEventListener('scroll', () => {
 let resizeTimer;
 addEventListener('resize', () => {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(size, 120);
+  resizeTimer = setTimeout(() => {
+    size();
+    if (current) showTopic(current);
+  }, 120);
 });
 
-let touchStart = null;
-banner.addEventListener('touchstart', e => {
-  touchStart = open ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
-}, { passive: true });
-banner.addEventListener('touchend', e => {
-  if (!touchStart) return;
-  const dx = e.changedTouches[0].clientX - touchStart.x;
-  const dy = e.changedTouches[0].clientY - touchStart.y;
-  touchStart = null;
+let dragStart = null;
+let dragged = false;
+banner.addEventListener('pointerdown', e => {
+  dragStart = open ? { x: e.clientX, y: e.clientY } : null;
+});
+banner.addEventListener('pointerup', e => {
+  if (!dragStart) return;
+  const dx = e.clientX - dragStart.x;
+  const dy = e.clientY - dragStart.y;
+  dragStart = null;
+  if (Math.hypot(dx, dy) > 5) {
+    dragged = true;
+    setTimeout(() => { dragged = false; });
+  }
   if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
-}, { passive: true });
+});
+banner.addEventListener('dragstart', e => e.preventDefault());
+banner.addEventListener('pointercancel', () => { dragStart = null; });
 
 let lastWheel = 0;
 banner.addEventListener('wheel', e => {
@@ -107,7 +119,31 @@ const examples = $('#examples');
 const chips = $$('.chip');
 let current = null;
 
+const showTopic = topic => {
+  const topics = $$('.topic');
+  topics.forEach(t => {
+    t.hidden = false;
+    t.style.minHeight = '';
+  });
+  const height = Math.max(...topics.map(t => t.offsetHeight));
+  topics.forEach(t => {
+    t.style.minHeight = `${height}px`;
+    t.hidden = t.id !== `topic-${topic}`;
+  });
+};
+
+const followBottom = () => {
+  const end = performance.now() + 700;
+  const tick = () => {
+    scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+    if (performance.now() < end) requestAnimationFrame(tick);
+  };
+  tick();
+};
+
 const select = topic => {
+  const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 60;
+  const opening = Boolean(topic) && !examples.classList.contains('open');
   current = topic;
   chips.forEach(chip => {
     const active = chip.dataset.topic === topic;
@@ -115,12 +151,11 @@ const select = topic => {
     chip.setAttribute('aria-expanded', active);
   });
   if (topic) {
-    $$('.topic').forEach(t => {
-      t.hidden = t.id !== `topic-${topic}`;
-      $('.car', t).scrollLeft = 0;
-    });
+    showTopic(topic);
+    $('.car', $(`#topic-${topic}`)).scrollLeft = 0;
   }
   examples.classList.toggle('open', Boolean(topic));
+  if (opening && atBottom) followBottom();
 };
 
 chips.forEach(chip => chip.addEventListener('click', () => {
@@ -129,53 +164,51 @@ chips.forEach(chip => chip.addEventListener('click', () => {
 
 const setupCarousel = topic => {
   const car = $('.car', topic);
-  let target = null;
-  let position = 0;
-  let last = 0;
-  let frame = null;
+  let grab = null;
+  let samples = [];
+  let inertia = null;
 
-  const stop = () => {
-    cancelAnimationFrame(frame);
-    frame = null;
-    target = null;
+  const coast = velocity => {
+    let previous = performance.now();
+    const tick = now => {
+      const dt = now - previous;
+      previous = now;
+      car.scrollLeft += velocity * dt;
+      velocity *= Math.exp(-dt / 250);
+      inertia = Math.abs(velocity) > 0.02 ? requestAnimationFrame(tick) : null;
+    };
+    inertia = requestAnimationFrame(tick);
   };
 
-  const glide = now => {
-    const dt = last ? Math.min(48, now - last) : 16;
-    last = now;
-    const diff = target - position;
-    if (Math.abs(diff) < 0.5) {
-      car.scrollLeft = target;
-      stop();
-      return;
+  car.addEventListener('pointerdown', e => {
+    cancelAnimationFrame(inertia);
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    grab = { x: e.clientX, left: car.scrollLeft };
+    samples = [];
+  });
+  car.addEventListener('pointermove', e => {
+    if (!grab) return;
+    car.classList.add('dragging');
+    car.setPointerCapture(e.pointerId);
+    car.scrollLeft = grab.left - (e.clientX - grab.x);
+    samples = [...samples.filter(s => e.timeStamp - s.time < 100), { x: e.clientX, time: e.timeStamp }];
+  });
+  car.addEventListener('pointerup', e => {
+    const first = samples[0];
+    const last = samples.at(-1);
+    if (grab && last && last !== first && e.timeStamp - last.time < 80 && behavior() === 'smooth') {
+      coast(-(last.x - first.x) / (last.time - first.time));
     }
-    position += diff * (1 - Math.exp(-dt / 90));
-    car.scrollLeft = position;
-    frame = requestAnimationFrame(glide);
-  };
-
-  car.addEventListener('wheel', e => {
-    const max = car.scrollWidth - car.clientWidth;
-    if (innerWidth <= 760 || max <= 0 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
-    const from = target ?? car.scrollLeft;
-    if ((delta > 0 && from >= max - 1) || (delta < 0 && from <= 1)) return;
-    e.preventDefault();
-    target = Math.max(0, Math.min(max, from + delta));
-    if (behavior() === 'auto') {
-      car.scrollLeft = target;
-      target = null;
-    } else if (frame === null) {
-      position = car.scrollLeft;
-      last = 0;
-      frame = requestAnimationFrame(glide);
-    }
-  }, { passive: false });
-
-  ['pointerdown', 'touchstart'].forEach(type => car.addEventListener(type, stop, { passive: true }));
+    grab = null;
+    car.classList.remove('dragging');
+  });
+  car.addEventListener('pointercancel', () => {
+    grab = null;
+    car.classList.remove('dragging');
+  });
+  car.addEventListener('dragstart', e => e.preventDefault());
 
   $$('.prev, .next', topic).forEach(button => button.addEventListener('click', () => {
-    stop();
     const direction = button.classList.contains('next') ? 1 : -1;
     car.scrollBy({ left: direction * Math.min(car.clientWidth, 872) * 0.8, behavior: behavior() });
   }));

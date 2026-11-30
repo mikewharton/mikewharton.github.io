@@ -91,6 +91,11 @@ button{font:inherit;color:inherit}
 
 .layer.on{opacity:1}
 
+.layer{
+  -webkit-user-drag:none;
+  user-select:none;
+}
+
 .panel{
   display:grid;
   grid-template-rows:0fr;
@@ -523,6 +528,7 @@ details[open] .ind::before{content:"\2212"}
   gap:10px;
   min-width:0;
   padding-top:24px;
+  box-sizing:border-box;
 }
 
 .topic[hidden]{display:none}
@@ -540,6 +546,7 @@ details[open] .ind::before{content:"\2212"}
   padding:0 var(--gut) 4px;
   overflow-x:auto;
   overscroll-behavior-x:contain;
+  cursor:grab;
   scroll-padding-inline:var(--gut);
   scrollbar-width:none;
   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%);
@@ -547,6 +554,13 @@ details[open] .ind::before{content:"\2212"}
 }
 
 .car::-webkit-scrollbar{display:none}
+
+.car.dragging{cursor:grabbing}
+
+.car img{
+  -webkit-user-drag:none;
+  user-select:none;
+}
 
 .car::after{
   content:"";
