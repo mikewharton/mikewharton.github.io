@@ -8,9 +8,7 @@
 <meta property="og:title" content="Mike Miroslav Wharton">
 <meta property="og:description" content="DPhil student at the University of Oxford working on human-computer and human-AI interaction.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<link rel="preload" href="assets/fonts/geist-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script src="script.js" defer></script>
@@ -19,20 +17,20 @@
 <div class="top">
   <div class="banner-wrap">
     <button type="button" class="banner" aria-expanded="false" aria-controls="painting-info" aria-label="Open the painting to see it whole">
-      <img class="layer on" src="assets/009c21b5b4c227b3b812d08ff9cc7773.jpg" data-full="assets/009c21b5b4c227b3b812d08ff9cc7773.jpg" data-ar="2.495" data-caption="Untitled, oil on canvas, 2020" alt="Untitled, oil on canvas, 2020">
-      <img class="layer" src="assets/4a7e42a514bd3367d2582426164d9130.jpg" data-full="assets/4a7e42a514bd3367d2582426164d9130.jpg" data-ar="1.483" data-caption="Untitled, gouache, chalk, and charcoal on paper, 2020" alt="" style="transform:scale(1.015);transform-origin:0.0% 0.0%">
-      <img class="layer" src="assets/15b599aac0cc5630145411028155f7b9.jpg" data-full="assets/210bf03b71374217fc44242cf759433d.jpg" data-ar="1.458" data-caption="Untitled, acrylic on paper, 2019" alt="">
-      <img class="layer" src="assets/a33f541535bcd7cc380e2b72692dfcde.jpg" data-full="assets/a23e7c391bb36199d05cd5aaf9b70018.jpg" data-ar="1.692" data-caption="Untitled, oil on canvas, 2017" alt="">
-      <img class="layer" src="assets/1939c885af7b82bcd62ad0d53b0426c6.jpg" data-full="assets/aa76297787accb809c572f23e8b93641.jpg" data-ar="1.865" data-caption="Untitled, oil on paper, 2019" alt="" style="transform:scale(1.017);transform-origin:70.6% 5.9%">
-      <img class="layer" src="assets/d299fac2ad3d76325a06eb2bb962b942.jpg" data-full="assets/a808710975362f2be203e32b80794be2.jpg" data-ar="1.486" data-caption="Untitled, ink, bleach, acrylic, chalk, and charcoal on paper, 2019" alt="" style="transform:scale(1.049);transform-origin:25.5% 28.7%">
-      <img class="layer" src="assets/ddd24db2147c592dfdb7e1e4be80f2b0.jpg" data-full="assets/6b4742a033c6c8f7eaf3fc7f588555c3.jpg" data-ar="1.432" data-caption="Untitled, graphite on paper, 2019" alt="" style="transform:scale(1.064);transform-origin:50.0% 33.3%">
-      <img class="layer" src="assets/411482e6430e107928b00f04d9ce9394.jpg" data-full="assets/49dde7d8afa9dc63f59614273c360f92.jpg" data-ar="1.37" data-caption="Untitled, screenprint on paper, 2019" alt="" style="transform:scale(1.119);transform-origin:46.2% 62.3%">
-      <img class="layer" src="assets/b02cf7c855d0f666e9c36a03c902567d.jpg" data-full="assets/c47561c22090792e9e37242859979f09.jpg" data-ar="1.333" data-caption="Untitled, acrylic on canvas, 2019" alt="">
-      <img class="layer" src="assets/d919491a9e2f1e54f6d81260bc06d2ec.jpg" data-full="assets/d6389aea2afda9d8e47d63eb4339e69d.jpg" data-ar="1.371" data-caption="Untitled, oil on canvas, 2020" alt="">
-      <img class="layer" src="assets/667927199af99432874bdabd0380a000.jpg" data-full="assets/b8e6f0f111f06c083fc1ec3eb1bfe498.jpg" data-ar="0.75" data-caption="Untitled, digital print, 2020" alt="" style="object-position:50% 40%">
-      <img class="layer" src="assets/deec959d6cf6a3af453ed207773760ea.jpg" data-full="assets/be0e0604b41f22ff2f36f6180c75ffbc.jpg" data-ar="1.458" data-caption="Untitled, oil on canvas, 2021" alt="">
-      <img class="layer" src="assets/f27f4b2dc9a98554a39cc51f5824c227.jpg" data-full="assets/6b265b31d2328827ef7f82c87645b62c.jpg" data-ar="0.708" data-caption="Untitled, collage, mixed media, and acrylic on paper, 2018" alt="" style="object-position:50% 40%;transform:scale(1.263);transform-origin:62.7% 27.9%">
-      <img class="layer" src="assets/c27401dd65e6054fdd80a401ea30e0b6.jpg" data-full="assets/c27401dd65e6054fdd80a401ea30e0b6.jpg" data-ar="0.708" data-caption="Untitled, collage, mixed media, 2018" alt="" style="object-position:50% 40%;transform:scale(1.282);transform-origin:62.7% 59.8%">
+      <img class="layer on" src="assets/009c21b5b4c227b3b812d08ff9cc7773-xs.webp" data-small="assets/009c21b5b4c227b3b812d08ff9cc7773-s.webp" data-full="assets/009c21b5b4c227b3b812d08ff9cc7773.webp" data-mid="assets/009c21b5b4c227b3b812d08ff9cc7773-m.webp" data-ar="2.495" data-caption="Untitled, oil on canvas, 2020" alt="Untitled, oil on canvas, 2020">
+      <img class="layer" data-small="assets/4a7e42a514bd3367d2582426164d9130-s.webp" data-full="assets/4a7e42a514bd3367d2582426164d9130.webp" data-mid="assets/4a7e42a514bd3367d2582426164d9130-m.webp" data-ar="1.483" data-caption="Untitled, gouache, chalk, and charcoal on paper, 2020" alt="" style="transform:scale(1.015);transform-origin:0.0% 0.0%">
+      <img class="layer" data-small="assets/210bf03b71374217fc44242cf759433d-s.webp" data-full="assets/210bf03b71374217fc44242cf759433d.webp" data-mid="assets/210bf03b71374217fc44242cf759433d-m.webp" data-ar="1.458" data-caption="Untitled, acrylic on paper, 2019" alt="">
+      <img class="layer" data-small="assets/a23e7c391bb36199d05cd5aaf9b70018-s.webp" data-full="assets/a23e7c391bb36199d05cd5aaf9b70018.webp" data-mid="assets/a23e7c391bb36199d05cd5aaf9b70018-m.webp" data-ar="1.692" data-caption="Untitled, oil on canvas, 2017" alt="">
+      <img class="layer" data-small="assets/aa76297787accb809c572f23e8b93641-s.webp" data-full="assets/aa76297787accb809c572f23e8b93641.webp" data-mid="assets/aa76297787accb809c572f23e8b93641-m.webp" data-ar="1.865" data-caption="Untitled, oil on paper, 2019" alt="" style="transform:scale(1.017);transform-origin:70.6% 5.9%">
+      <img class="layer" data-small="assets/a808710975362f2be203e32b80794be2-s.webp" data-full="assets/a808710975362f2be203e32b80794be2.webp" data-mid="assets/a808710975362f2be203e32b80794be2-m.webp" data-ar="1.486" data-caption="Untitled, ink, bleach, acrylic, chalk, and charcoal on paper, 2019" alt="" style="transform:scale(1.049);transform-origin:25.5% 28.7%">
+      <img class="layer" data-small="assets/6b4742a033c6c8f7eaf3fc7f588555c3-s.webp" data-full="assets/6b4742a033c6c8f7eaf3fc7f588555c3.webp" data-mid="assets/6b4742a033c6c8f7eaf3fc7f588555c3-m.webp" data-ar="1.432" data-caption="Untitled, graphite on paper, 2019" alt="" style="transform:scale(1.064);transform-origin:50.0% 33.3%">
+      <img class="layer" data-small="assets/49dde7d8afa9dc63f59614273c360f92-s.webp" data-full="assets/49dde7d8afa9dc63f59614273c360f92.webp" data-mid="assets/49dde7d8afa9dc63f59614273c360f92-m.webp" data-ar="1.37" data-caption="Untitled, screenprint on paper, 2019" alt="" style="transform:scale(1.119);transform-origin:46.2% 62.3%">
+      <img class="layer" data-small="assets/c47561c22090792e9e37242859979f09-s.webp" data-full="assets/c47561c22090792e9e37242859979f09.webp" data-mid="assets/c47561c22090792e9e37242859979f09-m.webp" data-ar="1.333" data-caption="Untitled, acrylic on canvas, 2019" alt="">
+      <img class="layer" data-small="assets/d6389aea2afda9d8e47d63eb4339e69d-s.webp" data-full="assets/d6389aea2afda9d8e47d63eb4339e69d.webp" data-mid="assets/d6389aea2afda9d8e47d63eb4339e69d-m.webp" data-ar="1.371" data-caption="Untitled, oil on canvas, 2020" alt="">
+      <img class="layer" data-small="assets/b8e6f0f111f06c083fc1ec3eb1bfe498-s.webp" data-full="assets/b8e6f0f111f06c083fc1ec3eb1bfe498.webp" data-mid="assets/b8e6f0f111f06c083fc1ec3eb1bfe498-m.webp" data-ar="0.75" data-caption="Untitled, digital print, 2020" alt="" style="object-position:50% 40%">
+      <img class="layer" data-small="assets/be0e0604b41f22ff2f36f6180c75ffbc-s.webp" data-full="assets/be0e0604b41f22ff2f36f6180c75ffbc.webp" data-mid="assets/be0e0604b41f22ff2f36f6180c75ffbc-m.webp" data-ar="1.458" data-caption="Untitled, oil on canvas, 2021" alt="">
+      <img class="layer" data-small="assets/6b265b31d2328827ef7f82c87645b62c-s.webp" data-full="assets/6b265b31d2328827ef7f82c87645b62c.webp" data-mid="assets/6b265b31d2328827ef7f82c87645b62c-m.webp" data-ar="0.708" data-caption="Untitled, collage, mixed media, and acrylic on paper, 2018" alt="" style="object-position:50% 40%;transform:scale(1.263);transform-origin:62.7% 27.9%">
+      <img class="layer" data-small="assets/c27401dd65e6054fdd80a401ea30e0b6-s.webp" data-full="assets/c27401dd65e6054fdd80a401ea30e0b6.webp" data-mid="assets/c27401dd65e6054fdd80a401ea30e0b6-m.webp" data-ar="0.708" data-caption="Untitled, collage, mixed media, 2018" alt="" style="object-position:50% 40%;transform:scale(1.282);transform-origin:62.7% 59.8%">
     </button>
   </div>
   <div class="panel" id="painting-info">
@@ -61,9 +59,9 @@
 <main id="top">
   <div class="hero">
     <picture>
-      <source media="(max-width: 560px)" srcset="assets/efe8bfa37af0566aabad32678cf1cf02.jpg">
-      <source media="(max-width: 760px)" srcset="assets/f8932f1153cbfd035559c9fc3cbc97d3.jpg">
-      <img src="assets/436bf5146bc0d18f8a94e946068f8ca3.jpg" alt="Mike Wharton standing on a wide sandy beach below red cliffs, smiling">
+      <source media="(max-width: 560px)" srcset="assets/efe8bfa37af0566aabad32678cf1cf02.webp">
+      <source media="(max-width: 760px)" srcset="assets/f8932f1153cbfd035559c9fc3cbc97d3.webp">
+      <img fetchpriority="high" src="assets/436bf5146bc0d18f8a94e946068f8ca3.webp" alt="Mike Wharton standing on a wide sandy beach below red cliffs, smiling">
     </picture>
     <div>
       <p class="lead">I'm a DPhil student on the <a href="https://aims.robots.ox.ac.uk/">AIMS</a> programme at the University of Oxford, working on <span class="hl">human-computer and human-AI interaction</span>. Before Oxford, I studied mechanical engineering at Bristol and worked in patent law.</p>
@@ -99,7 +97,7 @@
           </summary>
           <div class="detail">
             <p>AI-generated summaries are increasingly common, for example when coding agents compress their context. I developed a scalable method for testing model confidence on problems that cannot be solved from prior knowledge. Across nine models and three synthetic domains, both performance and confidence declined sigmoidally as summaries became shorter, but confidence remained high even when performance approached its minimum.</p>
-            <img class="fig" src="assets/416be2ad14ed756e719f561dc308235e.jpg" alt="Diagram of the test setup: a scenario of 20 cards with 5 targets is passed through a word-dropout transform and a summarisation transform, and the receiving model then returns an action, a confidence, and a verbal confidence for each version, with the summarised version giving an uncertain answer">
+            <img class="fig" loading="lazy" decoding="async" src="assets/416be2ad14ed756e719f561dc308235e.webp" alt="Diagram of the test setup: a scenario of 20 cards with 5 targets is passed through a word-dropout transform and a summarisation transform, and the receiving model then returns an action, a confidence, and a verbal confidence for each version, with the summarised version giving an uncertain answer">
             <div class="detail-links"><a href="https://openreview.net/forum?id=GkoFAdjGYN">Paper (OpenReview)</a></div>
           </div>
         </details>
@@ -111,7 +109,7 @@
           </summary>
           <div class="detail">
             <p>At Bristol's Design and Manufacturing Futures Lab, I developed a modular system for integrating low-cost Arduino haptics into design prototypes. Researching human touch perception sparked my interest in human-computer interaction. The work was presented at DESIGN 2024 in Croatia.</p>
-            <img class="fig" src="assets/16feac8aed486e8c1f8d2e71040e7753.jpg" alt="Prototype rig with a phone, haptic actuator, and breadboard wiring on a desk">
+            <img class="fig" loading="lazy" decoding="async" src="assets/16feac8aed486e8c1f8d2e71040e7753.webp" alt="Prototype rig with a phone, haptic actuator, and breadboard wiring on a desk">
             <div class="detail-links"><a href="https://doi.org/10.1017/pds.2024.87">Paper</a><a href="https://github.com/DMFDML/touch-sensor">Touch sensor code</a><a href="https://github.com/DMFDML/haptics-demo">Haptics demo</a><a href="https://dmf-lab.co.uk/blog/what-are-haptics-how-do-they-work/">Lab blog post</a></div>
           </div>
         </details>
@@ -123,7 +121,7 @@
           </summary>
           <div class="detail">
             <p>Developed a low-cost method for measuring vibration from ordinary video by averaging the brightness of a region across frames. Using a camera with high optical zoom, I tested its potential for structural health monitoring on the Clifton Suspension Bridge.</p>
-            <img class="fig" src="assets/0caa46b883c6628c95b2faff33da8637.jpg" alt="Diagram of Mean Intensity Mapping: a selected video region, its average brightness over time, and the resulting frequency spectrum">
+            <img class="fig" loading="lazy" decoding="async" src="assets/0caa46b883c6628c95b2faff33da8637.webp" alt="Diagram of Mean Intensity Mapping: a selected video region, its average brightness over time, and the resulting frequency spectrum">
             <div class="detail-links"><a href="https://doi.org/10.1016/j.ymssp.2024.111583">Paper</a></div>
           </div>
         </details>
@@ -135,7 +133,7 @@
           </summary>
           <div class="detail">
             <p>Working with a team of engineers in collaboration with GB Cycling, I investigated bicycle-chain resonance using slow-motion video, acoustic measurements, and torque analysis. We compared the results with a static physical model, a discrete finite element model, and a mid-century analytical model, which proved remarkably accurate despite its low computational cost.</p>
-            <img class="fig" src="assets/da3d1491b28a5f77b28af07dd08b08d5.jpg" alt="High-speed camera still of a chain running over a sprocket on a test rig">
+            <img class="fig" loading="lazy" decoding="async" src="assets/da3d1491b28a5f77b28af07dd08b08d5.webp" alt="High-speed camera still of a chain running over a sprocket on a test rig">
             <div class="detail-links"><a href="https://hdl.handle.net/1983/6373469c-6335-42db-ae05-fba2cee8943b">Paper</a></div>
           </div>
         </details>

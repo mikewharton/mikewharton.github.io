@@ -31,15 +31,27 @@ const anchor = delay => {
   anchorTimer = setTimeout(() => { anchorY = scrollY; }, delay);
 };
 
+const loadSmall = () => layers.forEach(l => {
+  if (l.dataset.small && !l.getAttribute('src')?.includes('-s.')) l.src = l.dataset.small;
+});
+addEventListener('load', () => (window.requestIdleCallback || setTimeout)(loadSmall));
+
+const upgrade = (layer, delay) => {
+  const url = innerWidth <= 760 ? layer.dataset.mid : layer.dataset.full;
+  if (layer.getAttribute('src') === url) return;
+  setTimeout(() => { layer.src = url; }, delay);
+};
+
 const show = i => {
   const count = layers.length;
   index = (i + count) % count;
   layers.forEach((layer, j) => {
     const active = j === index;
     const near = [0, 1, count - 1].includes((j - index + count) % count);
+    if (!layer.getAttribute('src')) layer.src = layer.dataset.small;
     layer.classList.toggle('on', active);
     layer.alt = active ? layer.dataset.caption : '';
-    if (near && layer.getAttribute('src') !== layer.dataset.full) layer.src = layer.dataset.full;
+    if (open && near) upgrade(layer, active ? 0 : 1200);
   });
   $('#caption').textContent = layers[index].dataset.caption;
   $('#counter').textContent = `${index + 1}/${count}`;
@@ -57,6 +69,7 @@ const setOpen = value => {
   banner.setAttribute('aria-expanded', open);
   banner.setAttribute('aria-label', open ? 'Close the painting' : 'Open the painting to see it whole');
   panel.classList.toggle('open', open);
+  if (open) show(index);
   if (open) {
     scrollTo({ top: 0, behavior: behavior() });
     anchor(1200);
